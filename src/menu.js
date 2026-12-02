@@ -6,7 +6,9 @@ export const MENU = [
 ];
 
 export function findItem(name) {
-  return MENU.find((item) => item.name === name) ?? null;
+  // Normalize the input by trimming whitespace and converting to lower case
+  const normalized = name.trim().toLowerCase();
+  return MENU.find((item) => item.name.trim().toLowerCase() === normalized) ?? null;
 }
 
 export function orderTotal(items) {
