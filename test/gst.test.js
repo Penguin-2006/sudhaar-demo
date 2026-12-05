@@ -9,3 +9,11 @@ test("zero amount", () => {
 test("negative amount throws", () => {
   assert.throws(() => addGST(-1, 18), RangeError);
 });
+
+test("addGST calculates correct total for whole number", () => {
+  assert.equal(addGST(100, 18), 118);
+});
+
+test("addGST rounds to two decimal places", () => {
+  assert.equal(addGST(99.99, 18), 117.99);
+});
